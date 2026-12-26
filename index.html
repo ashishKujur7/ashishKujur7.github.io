@@ -19,7 +19,7 @@
     <link rel="preload" href="fonts/SourceSerif4-Semibold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/katex.min.css"
           integrity="sha384-pHXqrv3W6LFGpC4ffQEL90CJmTBI3rdcCWFOTfFiHrD3lMEY5zC3v4hYBhS2YGIi" crossorigin="anonymous">
-    <link rel="stylesheet" href="style.css?v=paper-actions3">
+    <link rel="stylesheet" href="style.css?v=cv-section1">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/katex.min.js"
             integrity="sha384-e3vlPAvhDRdkx+oYeJja1PD+npQ2/+zdMck4nH0/fqHOCK2iDt9S3/RYjeuZwKFJ" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/contrib/auto-render.min.js"
@@ -46,11 +46,13 @@
                         <path d="M1 16.5h22"/>
                     </g>
                 </svg>Talks</a>
-            <a href="Ashish-Kujur-CV.pdf" aria-label="CV (PDF)">
+            <a href="#cv">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="4" y="2" width="16" height="20" rx="2"/>
-                    <circle cx="12" cy="8" r="2.25"/>
-                    <path d="M8 14c.8-3 7.2-3 8 0M8 18h8"/>
+                    <g id="cv-icon">
+                        <rect x="4" y="2" width="16" height="20" rx="2"/>
+                        <circle cx="12" cy="8" r="2.25"/>
+                        <path d="M8 14c.8-3 7.2-3 8 0M8 18h8"/>
+                    </g>
                 </svg>CV</a>
         </nav>
         <button id="theme-toggle" type="button" hidden>
@@ -126,14 +128,14 @@
                 <a href="https://pro.univ-lille.fr/emmanuel-fricain">Emmanuel&nbsp;Fricain</a>.</p>
         </div>
         <section id="papers" aria-labelledby="papers-heading">
-            <div class="papers-heading">
+            <div class="section-heading">
                 <h2 id="papers-heading">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#papers-icon"/></svg>
                     Papers
                 </h2>
                 <a href="citations/Ashish-Kujur.bib" download>
                     <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+                        <path id="download-icon" d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
                     </svg>Download all BibTeX
                 </a>
             </div>
@@ -291,6 +293,28 @@
                 </li>
             </ul>
         </section>
+        <section id="cv" aria-labelledby="cv-heading">
+            <div class="section-heading">
+                <h2 id="cv-heading">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cv-icon"/></svg>
+                    CV
+                </h2>
+                <a href="Ashish-Kujur-CV.pdf" target="_blank" rel="noopener" aria-label="Open CV as PDF in a new tab">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M10 5H4v15h15v-6M14 4h6v6M20 4 9 15"/>
+                    </svg>Open PDF
+                </a>
+                <a href="Ashish-Kujur-CV.pdf" download aria-label="Download CV as PDF">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg>Download
+                </a>
+            </div>
+            <details class="cv-preview">
+                <summary>Preview CV</summary>
+                <object data="Ashish-Kujur-CV.pdf#view=FitH&amp;navpanes=0" type="application/pdf" aria-label="Ashish Kujur’s curriculum vitae">
+                    <p>Use Open PDF to view the CV in your browser’s PDF reader.</p>
+                </object>
+            </details>
+        </section>
     </main>
     <footer>
         <a class="email" href="mailto:ashishkujur23@iisertvm.ac.in">
@@ -325,6 +349,19 @@
         updateToggle();
         toggle.hidden = false;
         systemDark.addEventListener("change", updateToggle);
+
+        // Keep the page compact until a reader navigates to the CV.
+        const preview = document.querySelector(".cv-preview");
+        if (navigator.pdfViewerEnabled === false) {
+            preview.remove();
+        } else {
+            const showCV = () => { preview.open = true; };
+            document.querySelector('nav a[href="#cv"]').addEventListener("click", showCV);
+            if (location.hash === "#cv") showCV();
+            window.addEventListener("hashchange", () => {
+                if (location.hash === "#cv") showCV();
+            });
+        }
 
         // Use \( ... \) or $ ... $ inline, and \[ ... \] or $$ ... $$ for display math.
         document.addEventListener("DOMContentLoaded", () => {

@@ -175,15 +175,35 @@ h2 {
 }
 h2 svg { width: .9em; height: .9em; }
 h2::after { content: ""; flex: 1; margin-left: .5rem; border-top: 1px solid var(--rule); }
-.papers-heading { display: flex; align-items: center; gap: 1rem; margin: 1.8rem 0 1rem; }
-.papers-heading h2 { flex: 1; margin: 0; }
-.papers-heading a {
+.section-heading { display: flex; align-items: center; gap: 1rem; margin: 1.8rem 0 1rem; }
+.section-heading h2 { flex: 1; margin: 0; }
+.section-heading a {
     display: inline-flex;
     align-items: center;
     gap: .35rem;
     font-size: .835rem;
     padding-block: .6rem;
     margin-block: -.6rem;
+}
+.cv-preview summary {
+    width: fit-content;
+    padding-block: .55rem;
+    margin-block: -.55rem;
+    cursor: pointer;
+    font-size: .875rem;
+    font-weight: 500;
+    color: var(--blue);
+}
+.cv-preview summary:hover { color: var(--hover); text-decoration: underline; }
+.cv-preview summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.cv-preview summary::marker { font-size: .8em; }
+.cv-preview object {
+    display: block;
+    width: 100%;
+    height: clamp(20rem, 72vh, 52rem);
+    margin-top: 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: .3rem;
 }
 section li {
     display: grid;
@@ -327,7 +347,7 @@ footer a:last-child:hover { color: var(--blue); }
     section p { line-height: 1.6; }
     section p a { padding-block: .45rem; }
     h2 { font-size: 1.375rem; margin: 1.4rem 0 .75rem; }
-    .papers-heading { margin: 1.4rem 0 .75rem; gap: .65rem; }
+    .section-heading { margin: 1.4rem 0 .75rem; gap: .65rem; }
 }
 @media (max-width: 33rem) {
     .profiles { column-gap: .5rem; justify-content: space-between; }
@@ -345,14 +365,14 @@ footer a:last-child:hover { color: var(--blue); }
 }
 @media (max-width: 23rem) {
     footer .email svg { display: none; }
-    .profiles a, .papers-heading a { font-size: .8rem; }
+    .profiles a, .section-heading a { font-size: .8rem; }
 }
 @media print {
     :root, :root[data-theme] { color-scheme: light; --paper: white; --heading: black; --ink: black; --muted: #333; --blue: #222; --rule: #aaa; }
     body { width: 100%; font-size: 10pt; line-height: 1.4; }
     header { display: block; padding: 0 0 .5rem; }
     nav, #theme-toggle, .skip-link, footer a:last-child, .portrait { display: none; }
-    .papers-heading a, .papers button, .citation, .abstract { display: none; }
+    #cv, .section-heading a, .papers button, .citation, .abstract { display: none; }
     .papers time { color: var(--muted); }
     h1 { font-size: 22pt; }
     h2 { font-size: 15pt; break-after: avoid; }
