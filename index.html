@@ -17,26 +17,13 @@
     </script>
     <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/SourceSerif4-Semibold.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=contact1">
+    <link rel="stylesheet" href="style.css?v=footer1">
 </head>
 <body id="about">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header>
         <img class="portrait" src="photo.jpg" alt="Ashish Kujur" width="104" height="104">
         <h1>Ashish Kujur</h1>
-        <div class="contact">
-            <a href="mailto:ashishkujur23@iisertvm.ac.in">ashishkujur23@iisertvm.ac.in</a>
-            <button id="copy-email" type="button" aria-label="Copy email address" title="Copy email address" hidden>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="8" y="8" width="12" height="13" rx="2"/>
-                    <path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/>
-                </svg>
-                <svg class="check" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m4 12 5 5L20 6"/>
-                </svg>
-            </button>
-            <span role="status"></span>
-        </div>
         <nav aria-label="Main">
             <a href="#papers">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -189,6 +176,13 @@
         </section>
     </main>
     <footer>
+        <a class="email" href="mailto:ashishkujur23@iisertvm.ac.in">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="4.5" width="20" height="15" rx="2"/>
+                <path d="m3 6 9 7 9-7"/>
+            </svg>
+            <span>ashishkujur23@iisertvm.ac.in</span>
+        </a>
         <a href="#about">Back to top</a>
     </footer>
     <script>
@@ -214,29 +208,6 @@
         updateToggle();
         toggle.hidden = false;
         systemDark.addEventListener("change", updateToggle);
-
-        if (navigator.clipboard?.writeText) {
-            const copy = document.getElementById("copy-email");
-            const address = document.querySelector(".contact a");
-            const status = document.querySelector(".contact [role=status]");
-            let reset;
-            copy.hidden = false;
-            copy.addEventListener("click", async () => {
-                try {
-                    await navigator.clipboard.writeText(address.textContent);
-                    copy.classList.add("copied");
-                    status.textContent = "Copied";
-                } catch {
-                    copy.classList.remove("copied");
-                    status.textContent = "Select the address to copy it manually";
-                }
-                clearTimeout(reset);
-                reset = setTimeout(() => {
-                    copy.classList.remove("copied");
-                    status.textContent = "";
-                }, 2200);
-            });
-        }
     </script>
 </body>
 </html>
