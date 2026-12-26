@@ -40,11 +40,11 @@
 /* Default to the device theme unless the visitor chooses a mode. */
 :root {
     color-scheme: light dark;
-    --paper: light-dark(#fcfcfa, #101623);
-    --heading: light-dark(#111f3c, #f4f6fd);
-    --ink: light-dark(#2b3548, #d6dcec);
+    --paper: light-dark(#fafaf8, #101623);
+    --heading: light-dark(#102a43, #f4f6fd);
+    --ink: light-dark(#303846, #d6dcec);
     --muted: light-dark(#586579, #aab6cd);
-    --blue: light-dark(#204fba, #93b6ff);
+    --blue: light-dark(#285684, #93b6ff);
     --rule: light-dark(#d6dcea, #354057);
 }
 :root[data-theme="light"] { color-scheme: light; }
