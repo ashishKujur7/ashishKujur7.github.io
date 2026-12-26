@@ -132,6 +132,16 @@ h3 { font-size: 1.125rem; line-height: 1.35; text-wrap: pretty; }
 section p { color: var(--muted); font-size: .875rem; margin-top: .25rem; }
 section p span { margin: 0 .18em; }
 .source { white-space: nowrap; }
+.arxiv {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    padding-inline: .25em;
+    color: var(--muted);
+    color: light-dark(#6b6459, #afa497);
+}
+.arxiv svg { width: 3.25em; height: auto; }
+.arxiv:hover { box-shadow: 0 1px var(--blue); }
 footer {
     justify-content: space-between;
     border-top: 1px solid var(--rule);
