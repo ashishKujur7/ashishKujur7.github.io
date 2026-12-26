@@ -1,5 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="title">
-  <title id="title">Ashish Kujur — A monogram</title>
-  <rect width="64" height="64" rx="10" fill="#285f85"/>
-  <path fill="#fdfcf9" d="M10 52.176V48.905H13.297L28.486 11.824H34.946L50.162 48.905H54V52.176H35.108V48.905H39.054L35.73 40.662H20.568L17.189 48.905H22V52.176ZM21.892 37.392H34.405L28.189 21.959Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <title>Branching tree</title>
+    <path d="M16 5 8 15M16 5l8 10M8 15 3 26m5-11 5 11m11-11-5 11m5-11 5 11" stroke="#6088cc" stroke-width="2.5" fill="none"/>
+    <g fill="#3767b8">
+        <circle cx="16" cy="5" r="3.5"/>
+        <circle cx="8" cy="15" r="3"/>
+        <circle cx="24" cy="15" r="3"/>
+        <circle cx="3" cy="26" r="2.8"/>
+        <circle cx="13" cy="26" r="2.8"/>
+        <circle cx="19" cy="26" r="2.8"/>
+        <circle cx="29" cy="26" r="2.8"/>
+    </g>
 </svg>
