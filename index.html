@@ -19,7 +19,7 @@
     <link rel="preload" href="fonts/SourceSerif4-Semibold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/katex.min.css"
           integrity="sha384-pHXqrv3W6LFGpC4ffQEL90CJmTBI3rdcCWFOTfFiHrD3lMEY5zC3v4hYBhS2YGIi" crossorigin="anonymous">
-    <link rel="stylesheet" href="style.css?v=inline-profiles">
+    <link rel="stylesheet" href="style.css?v=tree-links1">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/katex.min.js"
             integrity="sha384-e3vlPAvhDRdkx+oYeJja1PD+npQ2/+zdMck4nH0/fqHOCK2iDt9S3/RYjeuZwKFJ" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/contrib/auto-render.min.js"
@@ -54,14 +54,35 @@
                 </svg>CV</a>
         </nav>
         <button id="theme-toggle" type="button" hidden>
-            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M21 14a9.25 9.25 0 0 1-11-11 9.25 9.25 0 1 0 11 11Z"/>
-            </svg>
-            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"/>
-                <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <mask id="phase">
+                    <rect width="24" height="24" fill="white" stroke="none"/>
+                    <circle class="shadow" cx="16" cy="8" r="8" fill="black" stroke="none"/>
+                </mask>
+                <circle class="disc" cx="12" cy="12" r="9" fill="currentColor" stroke="none" mask="url(#phase)"/>
+                <path class="rays" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
             </svg>
         </button>
+        <!-- A segment of the quasi-Brownian tree, with one ray leaving each spine vertex. -->
+        <svg class="tree" viewBox="0 0 300 56" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+                <g id="branch">
+                    <path d="M0 49h44m-24-3 4 3-4 3M0 49 44 9M8 38l5-1-1 5M30 18l5-1-1 5"/>
+                    <g fill="currentColor" stroke="none">
+                        <circle cy="49" r="3.2"/>
+                        <circle cx="22" cy="29" r="2.6"/>
+                        <circle cx="44" cy="9" r="2"/>
+                    </g>
+                </g>
+            </defs>
+            <use href="#branch" x="-4"/>
+            <use href="#branch" x="40"/>
+            <use href="#branch" x="84"/>
+            <use href="#branch" x="128"/>
+            <use href="#branch" x="172"/>
+            <use href="#branch" x="216"/>
+            <use href="#branch" x="260"/>
+        </svg>
         <ul class="profiles" aria-label="Academic profiles">
             <li><a href="https://scholar.google.com/citations?user=O4vz4sQAAAAJ&amp;hl=en">
                 <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -138,7 +159,7 @@
             </div>
             <!-- Newest paper first. -->
             <ul class="papers" role="list">
-                <li>
+                <li id="local-douglas-formula">
                     <time datetime="2026">2026</time>
                     <div>
                         <h3><a href="https://arxiv.org/pdf/2612.11703">A multivariate local Douglas formula and Superharmonically weighted Dirichlet spaces on the Euclidean unit ball</a></h3>
@@ -147,6 +168,11 @@
                             <button type="button" hidden aria-controls="douglas-abstract" aria-label="Abstract for the multivariate local Douglas formula paper">Abstract</button>
                             <a class="source" href="https://arxiv.org/abs/2612.11703" aria-label="arXiv 2612.11703">arXiv</a>
                             <button type="button" hidden aria-controls="douglas-bib" aria-label="BibTeX for the multivariate local Douglas formula paper">BibTeX</button>
+                            <a class="permalink" href="#local-douglas-formula" aria-label="Link to the multivariate local Douglas formula paper">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.08-7.08L11.74 5.2M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.08 7.08l1.71-1.71"/>
+                                </svg><span role="status">Link</span>
+                            </a>
                         </div>
                         <p class="abstract" id="douglas-abstract">
                             For a finite positive Borel measure \(\mu\) supported on \(\overline{\mathbb{B}^d}\), the closure of the Euclidean unit ball in \(\mathbb{C}^d\), we study the associated superharmonically weighted Dirichlet space \(\mathscr{D}(\mu)\).
@@ -172,7 +198,7 @@
                         </div>
                     </div>
                 </li>
-                <li>
+                <li id="wold-decompositions">
                     <time datetime="2026">2026</time>
                     <div>
                         <h3><a href="https://arxiv.org/pdf/2609.14662">Wold-type decompositions for norm-increasing <i>m</i>-concave weighted shifts on directed trees</a></h3>
@@ -181,6 +207,11 @@
                             <button type="button" hidden aria-controls="wold-abstract" aria-label="Abstract for the Wold-type decompositions paper">Abstract</button>
                             <a class="source" href="https://arxiv.org/abs/2609.14662" aria-label="arXiv 2609.14662">arXiv</a>
                             <button type="button" hidden aria-controls="wold-bib" aria-label="BibTeX for the Wold-type decompositions paper">BibTeX</button>
+                            <a class="permalink" href="#wold-decompositions" aria-label="Link to the Wold-type decompositions paper">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.08-7.08L11.74 5.2M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.08 7.08l1.71-1.71"/>
+                                </svg><span role="status">Link</span>
+                            </a>
                         </div>
                         <p class="abstract" id="wold-abstract">
                             In this article, we show that every norm-increasing \(3\)-concave weighted shift on a directed tree admits a Wold-type decomposition.
@@ -205,7 +236,7 @@
                         </div>
                     </div>
                 </li>
-                <li>
+                <li id="poly-superharmonic-weights">
                     <time datetime="2025">2025</time>
                     <div>
                         <h3><a href="https://arxiv.org/pdf/2509.19714">Higher order weighted Dirichlet type spaces with poly-superharmonic weights and Dirichlet type operators of finite order</a></h3>
@@ -214,6 +245,11 @@
                             <button type="button" hidden aria-controls="weights-abstract" aria-label="Abstract for the poly-superharmonic weights paper">Abstract</button>
                             <a class="source" href="https://arxiv.org/abs/2509.19714" aria-label="arXiv 2509.19714">arXiv</a>
                             <button type="button" hidden aria-controls="weights-bib" aria-label="BibTeX for the poly-superharmonic weights paper">BibTeX</button>
+                            <a class="permalink" href="#poly-superharmonic-weights" aria-label="Link to the poly-superharmonic weights paper">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.08-7.08L11.74 5.2M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.08 7.08l1.71-1.71"/>
+                                </svg><span role="status">Link</span>
+                            </a>
                         </div>
                         <p class="abstract" id="weights-abstract">
                             We study higher-order weighted Dirichlet-type spaces on the unit disc associated with a class of poly-superharmonic weights.
@@ -239,7 +275,7 @@
                         </div>
                     </div>
                 </li>
-                <li>
+                <li id="toeplitz-operators">
                     <time datetime="2025">2025</time>
                     <div>
                         <h3><a href="https://rdcu.be/eoMVa">Toeplitz operators on the Dirichlet space and the Brown–Halmos operator identity</a></h3>
@@ -248,6 +284,11 @@
                             <button type="button" hidden aria-controls="toeplitz-abstract" aria-label="Abstract for the Toeplitz operators paper">Abstract</button>
                             <a class="source" href="https://doi.org/10.1007/s43037-025-00434-5" aria-label="DOI 10.1007/s43037-025-00434-5">DOI</a>
                             <button type="button" hidden aria-controls="toeplitz-bib" aria-label="BibTeX for the Toeplitz operators paper">BibTeX</button>
+                            <a class="permalink" href="#toeplitz-operators" aria-label="Link to the Toeplitz operators paper">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.08-7.08L11.74 5.2M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.08 7.08l1.71-1.71"/>
+                                </svg><span role="status">Link</span>
+                            </a>
                         </div>
                         <p class="abstract" id="toeplitz-abstract">
                             We study Toeplitz operators on the Dirichlet space \(\mathcal{D}_0\) whose symbols are bounded harmonic functions \(\psi\) on the unit disc such that \(\left|\frac{\partial\psi}{\partial z}\right|^2\,dA\) is a Carleson measure for \(\mathcal{D}_0\).
@@ -342,18 +383,50 @@
 
         // Without scripting, the text and citations remain available inline.
         for (const paper of document.querySelectorAll(".papers li")) {
-            const toggles = paper.querySelectorAll("button[aria-controls]");
-            function setPanel(button, expanded) {
-                const panel = document.getElementById(button.getAttribute("aria-controls"));
-                button.setAttribute("aria-expanded", String(expanded));
-                panel.hidden = !expanded;
-            }
-            for (const button of toggles) {
-                setPanel(button, false);
+            // Grid tracks animate to the natural height, even after KaTeX or fonts load.
+            const panels = new Map();
+            for (const button of paper.querySelectorAll("button[aria-controls]")) {
+                const content = document.getElementById(button.getAttribute("aria-controls"));
+                const panel = document.createElement("div");
+                const body = document.createElement("div");
+                panel.className = "disclosure";
+                panel.setAttribute("inert", "");
+                content.before(panel);
+                panel.append(body);
+                body.append(content);
+                panels.set(button, panel);
+                button.setAttribute("aria-expanded", "false");
                 button.hidden = false;
                 button.addEventListener("click", () => {
                     const opening = button.getAttribute("aria-expanded") === "false";
-                    for (const other of toggles) setPanel(other, opening && other === button);
+                    for (const [control, region] of panels) {
+                        const show = opening && control === button;
+                        control.setAttribute("aria-expanded", String(show));
+                        region.toggleAttribute("inert", !show);
+                    }
+                });
+            }
+
+            // Keep the fragment link usable for new tabs and browsers without clipboard access.
+            const link = paper.querySelector(".permalink");
+            if (navigator.clipboard?.writeText) {
+                const status = link.querySelector("span");
+                status.textContent = "Copy link";
+                link.setAttribute("aria-label", "Copy link to " + paper.querySelector("h3").textContent);
+                let timer;
+                link.addEventListener("click", async event => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    const url = new URL(link.href);
+                    url.search = "";
+                    try {
+                        await navigator.clipboard.writeText(url.href);
+                        status.textContent = "Copied";
+                        clearTimeout(timer);
+                        timer = setTimeout(() => { status.textContent = "Copy link"; }, 2000);
+                    } catch {
+                        window.prompt("Copy this paper link", url.href);
+                    }
                 });
             }
 

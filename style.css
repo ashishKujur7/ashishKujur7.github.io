@@ -115,12 +115,25 @@ svg {
 }
 .skip-link:focus { transform: translateY(.5rem); }
 header {
+    position: relative;
     display: grid;
     grid-template-columns: 6.5rem minmax(0, 1fr) auto auto;
     grid-template-areas: "photo name nav mode" "photo profiles profiles profiles";
     align-items: center;
     column-gap: 1.5rem;
     padding: 2rem 0 1.4rem;
+}
+.tree {
+    position: absolute;
+    right: 0;
+    bottom: 1.4rem;
+    width: min(18.75rem, 100% - 31.5rem);
+    height: 3.5rem;
+    pointer-events: none;
+    color: var(--blue);
+    stroke-width: 1.35;
+    opacity: .32;
+    mask-image: linear-gradient(90deg, transparent, black 24%, black 78%, transparent);
 }
 .portrait { grid-area: photo; display: block; width: 100%; height: auto; border-radius: 2px; }
 h1 {
@@ -156,7 +169,10 @@ nav a, .profiles a { gap: .4em; }
 }
 #theme-toggle:hover { color: var(--blue); border-color: currentColor; }
 #theme-toggle svg { vertical-align: middle; }
-[data-next="light"] .moon, [data-next="dark"] .sun { display: none; }
+#theme-toggle .disc, #theme-toggle .rays { transform-origin: 12px 12px; }
+[data-next="light"] .shadow { transform: translate(10px, -10px); }
+[data-next="light"] .disc { transform: scale(.56); }
+[data-next="dark"] .rays { opacity: 0; transform: rotate(-45deg) scale(.55); }
 .profiles { grid-area: profiles; align-self: start; flex-wrap: wrap; gap: 0 1rem; }
 .profiles li + li { display: flex; align-items: center; column-gap: inherit; }
 .profiles li + li::before { content: ""; height: .9em; border-left: 1px solid var(--rule); }
@@ -200,6 +216,15 @@ section time {
     font-variant-numeric: tabular-nums;
 }
 .papers li + li { margin-top: .6rem; padding-top: .85rem; }
+.papers li:target > div { position: relative; }
+.papers li:target > div::before {
+    content: "";
+    position: absolute;
+    inset: .2em auto .35em -.65rem;
+    width: 2px;
+    background: var(--blue);
+    border-radius: 1px;
+}
 .papers time { color: var(--year); }
 .papers h3 a { color: inherit; font-weight: 600; text-decoration-thickness: 1px; }
 .papers h3 a:hover, .papers h3 a:focus-visible { color: var(--blue); text-decoration-line: underline; }
@@ -214,6 +239,18 @@ section li > div > p:not(.abstract) > span { margin: 0 .18em; }
     font-size: .875rem;
 }
 .paper-actions { margin-top: .1rem; }
+.permalink { display: inline-flex; align-items: center; gap: .32em; }
+.permalink svg { width: 1.05em; height: 1.05em; }
+.disclosure { display: grid; grid-template-rows: 1fr; }
+.disclosure > div { min-height: 0; min-width: 0; overflow: hidden; }
+.disclosure[inert] { grid-template-rows: 0fr; visibility: hidden; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+    #theme-toggle .disc, #theme-toggle .shadow, #theme-toggle .rays {
+        transition: transform .35s cubic-bezier(.2,.7,.3,1), opacity .22s ease;
+    }
+    .paper-actions button::before { transition: transform .2s ease; }
+    .disclosure { transition: grid-template-rows .25s ease, opacity .2s ease, visibility .25s; }
+}
 .papers button {
     background: none;
     border: none;
@@ -292,6 +329,14 @@ footer a:last-child:hover { color: var(--blue); }
     h1 { font-size: 1.85rem; align-self: center; }
     nav { align-self: start; gap: clamp(.6rem, 3vw, 1.1rem); flex-wrap: wrap; }
     #theme-toggle { align-self: center; margin-bottom: 0; }
+    .tree {
+        grid-area: nav;
+        width: min(8rem, 100% - 12.75rem);
+        height: 2.4rem;
+        bottom: auto;
+        top: 50%;
+        transform: translateY(-50%);
+    }
     nav a, .profiles a { gap: .3em; }
     .profiles { margin-top: .45rem; column-gap: .85rem; }
     nav a, .profiles a, footer a { min-height: 2.75rem; }
@@ -299,6 +344,7 @@ footer a:last-child:hover { color: var(--blue); }
 @media (max-width: 38rem) {
     section li { grid-template-columns: 1fr; row-gap: .55rem; }
     .papers li { row-gap: .25rem; }
+    .paper-actions { column-gap: clamp(.55rem, 3vw, 1.15rem); }
     .papers button, .paper-actions a, .citation-tools a { padding-block: .65rem; }
     .abstract, .citation { padding-left: .75rem; }
     section p { line-height: 1.6; }
@@ -312,6 +358,7 @@ footer a:last-child:hover { color: var(--blue); }
 }
 @media (max-width: 24rem) {
     header { grid-template-columns: 4rem minmax(0, 1fr) auto; column-gap: .55rem; }
+    .tree { width: calc(100% - 11.5rem); }
     h1 { font-size: clamp(1.35rem, 7vw, 1.65rem); }
     nav, nav a, .profiles a { font-size: .875rem; }
     nav a, .profiles a { gap: .2rem; }
@@ -328,7 +375,7 @@ footer a:last-child:hover { color: var(--blue); }
     :root, :root[data-theme] { color-scheme: light; --paper: white; --heading: black; --ink: black; --muted: #333; --blue: #222; --rule: #aaa; }
     body { width: 100%; font-size: 10pt; line-height: 1.4; }
     header { display: block; padding: 0 0 .5rem; }
-    nav, #theme-toggle, .skip-link, footer a:last-child, .portrait { display: none; }
+    nav, #theme-toggle, .tree, .permalink, .skip-link, footer a:last-child, .portrait { display: none; }
     .papers-heading a, .papers button, .citation, .abstract { display: none; }
     .papers time { color: var(--muted); }
     h1 { font-size: 22pt; }
