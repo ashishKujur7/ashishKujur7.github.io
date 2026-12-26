@@ -17,7 +17,13 @@
     </script>
     <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/SourceSerif4-Semibold.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=papers1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/katex.min.css"
+          integrity="sha384-pHXqrv3W6LFGpC4ffQEL90CJmTBI3rdcCWFOTfFiHrD3lMEY5zC3v4hYBhS2YGIi" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css?v=katex1">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/katex.min.js"
+            integrity="sha384-e3vlPAvhDRdkx+oYeJja1PD+npQ2/+zdMck4nH0/fqHOCK2iDt9S3/RYjeuZwKFJ" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.2/dist/contrib/auto-render.min.js"
+            integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
 </head>
 <body id="about">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -135,7 +141,12 @@
                             <a class="source" href="https://arxiv.org/abs/2612.11703" aria-label="arXiv 2612.11703">arXiv</a>
                             <button type="button" hidden aria-controls="douglas-bib" aria-label="BibTeX for the multivariate local Douglas formula paper">BibTeX</button>
                         </div>
-                        <p class="abstract" id="douglas-abstract">For a finite positive Borel measure <math><mi>μ</mi></math> supported on the closure of the Euclidean unit ball <math><msup><mi>𝔹</mi><mi>d</mi></msup><mo>⊂</mo><msup><mi>ℂ</mi><mi>d</mi></msup></math>, we study the associated superharmonically weighted Dirichlet space <math><mi>𝒟</mi><mo>(</mo><mi>μ</mi><mo>)</mo></math>. We obtain a multivariate version of the local Douglas formula for computing the local Dirichlet integral of a holomorphic function on the ball. As an application, we show that the tuple of coordinate multiplication operators is jointly completely hyperexpansive and is a joint 2-isometry when <math><mi>μ</mi></math> is supported on the unit sphere. Finally, we establish a domination principle for cyclicity. If <math><mi>f</mi><mo>,</mo><mi>g</mi><mo>∈</mo><mi>𝒟</mi><mo>(</mo><mi>μ</mi><mo>)</mo></math> satisfy <math><mo>|</mo><mi>g</mi><mo>|</mo><mo>≤</mo><mo>|</mo><mi>f</mi><mo>|</mo></math> on the ball, then cyclicity of <math><mi>g</mi></math> implies cyclicity of <math><mi>f</mi></math>.</p>
+                        <p class="abstract" id="douglas-abstract">
+                            For a finite positive Borel measure \(\mu\) supported on \(\overline{\mathbb{B}^d}\), the closure of the Euclidean unit ball in \(\mathbb{C}^d\), we study the associated superharmonically weighted Dirichlet space \(\mathscr{D}(\mu)\).
+                            We obtain a multivariate version of the local Douglas formula for computing the local Dirichlet integral of a holomorphic function on the unit ball \(\mathbb{B}^d\).
+                            As an application of this formula we show that the coordinate multiplication tuple \((M_{z_1},\ldots,M_{z_d})\) on \(\mathscr{D}(\mu)\) acts as a jointly completely hyperexpansive tuple, and is a joint \(2\)-isometry when \(\mu\) is supported on \(\partial\mathbb{B}^d\).
+                            Finally, we establish a domination principle for cyclicity in \(\mathscr{D}(\mu)\). Whenever \(f,g\in\mathscr{D}(\mu)\) satisfy \(|g|\leqslant |f|\) on \(\mathbb{B}^d\), cyclicity of \(g\) implies cyclicity of \(f\).
+                        </p>
                         <div class="citation" id="douglas-bib">
                             <pre><code>@misc{KujurReza2026Douglas,
   author       = {Kujur, Ashish and Reza, Md. Ramiz},
@@ -164,7 +175,11 @@
                             <a class="source" href="https://arxiv.org/abs/2609.14662" aria-label="arXiv 2609.14662">arXiv</a>
                             <button type="button" hidden aria-controls="wold-bib" aria-label="BibTeX for the Wold-type decompositions paper">BibTeX</button>
                         </div>
-                        <p class="abstract" id="wold-abstract">In this article, we show that every norm-increasing 3-concave weighted shift on a directed tree admits a Wold-type decomposition. We then classify the 4-isometries within a class of weighted shifts on a rootless directed tree introduced by S. Chavan and S. Trivedi, and use this classification to construct analytic norm-increasing strict 4-isometries without the wandering subspace property. This answers a question of S. Shimorin in the negative for every integer <math><mi>m</mi><mo>≥</mo><mn>4</mn></math>.</p>
+                        <p class="abstract" id="wold-abstract">
+                            In this article, we show that every norm-increasing \(3\)-concave weighted shift on a directed tree admits a Wold-type decomposition.
+                            We then classify the \(4\)-isometries within a class of weighted shifts on a rootless directed tree introduced by S. Chavan and S. Trivedi, and use this classification to construct analytic norm-increasing strict \(4\)-isometries without the wandering subspace property.
+                            This answers a question of S. Shimorin in the negative for every \(m\in\mathbb{Z}_{\geqslant 4}\).
+                        </p>
                         <div class="citation" id="wold-bib">
                             <pre><code>@misc{Kujur2026Wold,
   author       = {Kujur, Ashish},
@@ -193,7 +208,12 @@
                             <a class="source" href="https://arxiv.org/abs/2509.19714" aria-label="arXiv 2509.19714">arXiv</a>
                             <button type="button" hidden aria-controls="weights-bib" aria-label="BibTeX for the poly-superharmonic weights paper">BibTeX</button>
                         </div>
-                        <p class="abstract" id="weights-abstract">We study weighted Dirichlet-type spaces on the unit disc for a class of poly-superharmonic weights. We prove a higher-order Littlewood–Paley formula that lets us compute the weighted Dirichlet integrals and relate successive Laplacians of the weight to the higher-order defects of the shift. We then introduce Dirichlet-type operators of finite order. This class includes <math><mi>m</mi></math>-isometries and completely hyperexpansive and completely hypercontractive operators of finite order. We show that every cyclic operator in this class is unitarily equivalent to multiplication by <math><mi>z</mi></math> on an appropriate weighted Dirichlet-type space. The result unifies and extends the models for cyclic completely hyperexpansive operators and cyclic <math><mi>m</mi></math>-isometries.</p>
+                        <p class="abstract" id="weights-abstract">
+                            We study higher-order weighted Dirichlet-type spaces on the unit disc associated with a class of poly-superharmonic weights.
+                            A higher-order Littlewood–Paley formula is established enabling the computation of higher-order weighted Dirichlet integrals and allowing us to relate iterates of the Laplacian of the weight to higher-order defect operators of the shift operator on these spaces.
+                            This leads to the introduction of Dirichlet-type operators of finite order, a class containing \(m\)-isometries as well as completely hyperexpansive and completely hypercontractive operators of finite order.
+                            We prove that every cyclic operator in this class admits a functional model as the shift on a suitable higher-order weighted Dirichlet-type space, thereby providing a unified extension of the model theories for cyclic completely hyperexpansive operators and cyclic \(m\)-isometries.
+                        </p>
                         <div class="citation" id="weights-bib">
                             <pre><code>@misc{KujurReza2025Weights,
   author       = {Kujur, Ashish and Reza, Md. Ramiz},
@@ -222,7 +242,11 @@
                             <a class="source" href="https://rdcu.be/eoMVa">Article</a>
                             <button type="button" hidden aria-controls="toeplitz-bib" aria-label="BibTeX for the Toeplitz operators paper">BibTeX</button>
                         </div>
-                        <p class="abstract" id="toeplitz-abstract">We study Toeplitz operators on the Dirichlet space <math><msub><mi>𝒟</mi><mn>0</mn></msub></math> whose symbols are bounded harmonic functions <math><mi>ψ</mi></math> on the unit disc such that <math><mo>|</mo><msub><mo>∂</mo><mi>z</mi></msub><mi>ψ</mi><msup><mo>|</mo><mn>2</mn></msup><mspace width="0.16em"/><mi>d</mi><mi>A</mi></math> is a Carleson measure for <math><msub><mi>𝒟</mi><mn>0</mn></msub></math>. We show that these operators are precisely the bounded operators on this space whose matrices are Toeplitz. We also prove that a bounded operator <math><mi>A</mi></math> belongs to this class if and only if it satisfies the Brown–Halmos identity <math><msub><mi>T</mi><mover accent="true"><mi>z</mi><mo>¯</mo></mover></msub><mi>A</mi><msub><mi>T</mi><mi>z</mi></msub><mo>=</mo><mi>A</mi></math>, where the two Toeplitz operators have symbols <math><mover accent="true"><mi>z</mi><mo>¯</mo></mover></math> and <math><mi>z</mi></math>, respectively.</p>
+                        <p class="abstract" id="toeplitz-abstract">
+                            We study Toeplitz operators on the Dirichlet space \(\mathcal{D}_0\) whose symbols are bounded harmonic functions \(\psi\) on the unit disc such that \(\left|\frac{\partial\psi}{\partial z}\right|^2\,dA\) is a Carleson measure for \(\mathcal{D}_0\).
+                            We show that these operators are precisely the bounded operators on this space whose matrices are Toeplitz.
+                            We also prove that a bounded operator \(A\) belongs to this class if and only if it satisfies the Brown–Halmos identity \(T_{\bar{z}} A T_z = A\), where the two Toeplitz operators have symbols \(\bar{z}\) and \(z\), respectively.
+                        </p>
                         <div class="citation" id="toeplitz-bib">
                             <pre><code>@article{KujurReza2025Toeplitz,
   author  = {Kujur, Ashish and Reza, Md. Ramiz},
@@ -293,6 +317,21 @@
         updateToggle();
         toggle.hidden = false;
         systemDark.addEventListener("change", updateToggle);
+
+        // Use \( ... \) or $ ... $ inline, and \[ ... \] or $$ ... $$ for display math.
+        document.addEventListener("DOMContentLoaded", () => {
+            if (!window.renderMathInElement || !window.katex) return;
+            renderMathInElement(document.querySelector("main"), {
+                delimiters: [
+                    { left: "\\(", right: "\\)", display: false },
+                    { left: "\\[", right: "\\]", display: true },
+                    { left: "$$", right: "$$", display: true },
+                    { left: "$", right: "$", display: false }
+                ],
+                ignoredClasses: ["citation"],
+                throwOnError: false
+            });
+        });
 
         // Without scripting, the text and citations remain available inline.
         for (const paper of document.querySelectorAll(".papers li")) {

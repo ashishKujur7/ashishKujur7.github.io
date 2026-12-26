@@ -184,7 +184,7 @@ section time {
 .papers li + li { margin-top: .6rem; padding-top: .85rem; }
 section h3 { font-size: 1.075rem; font-weight: 400; line-height: 1.35; text-wrap: pretty; }
 section p { color: var(--muted); font-size: .875rem; margin-top: .2rem; }
-section p span { margin: 0 .18em; }
+section li > div > p:not(.abstract) > span { margin: 0 .18em; }
 .paper-actions, .citation-tools {
     display: flex;
     align-items: center;
@@ -225,7 +225,8 @@ section p span { margin: 0 .18em; }
     border-left: 2px solid color-mix(in srgb, var(--blue) 55%, var(--paper));
 }
 .abstract { color: var(--ink); font-size: .925rem; line-height: 1.65; }
-.abstract math { font-size: 1.1em; }
+.katex { font-size: 1.1em; letter-spacing: normal; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding-block: .25rem; }
 .citation pre {
     margin: 0;
     white-space: pre-wrap;
