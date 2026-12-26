@@ -115,25 +115,12 @@ svg {
 }
 .skip-link:focus { transform: translateY(.5rem); }
 header {
-    position: relative;
     display: grid;
     grid-template-columns: 6.5rem minmax(0, 1fr) auto auto;
     grid-template-areas: "photo name nav mode" "photo profiles profiles profiles";
     align-items: center;
     column-gap: 1.5rem;
     padding: 2rem 0 1.4rem;
-}
-.tree {
-    position: absolute;
-    right: 0;
-    bottom: 1.4rem;
-    width: min(18.75rem, 100% - 31.5rem);
-    height: 3.5rem;
-    pointer-events: none;
-    color: var(--blue);
-    stroke-width: 1.35;
-    opacity: .32;
-    mask-image: linear-gradient(90deg, transparent, black 24%, black 78%, transparent);
 }
 .portrait { grid-area: photo; display: block; width: 100%; height: auto; border-radius: 2px; }
 h1 {
@@ -329,14 +316,6 @@ footer a:last-child:hover { color: var(--blue); }
     h1 { font-size: 1.85rem; align-self: center; }
     nav { align-self: start; gap: clamp(.6rem, 3vw, 1.1rem); flex-wrap: wrap; }
     #theme-toggle { align-self: center; margin-bottom: 0; }
-    .tree {
-        grid-area: nav;
-        width: min(8rem, 100% - 12.75rem);
-        height: 2.4rem;
-        bottom: auto;
-        top: 50%;
-        transform: translateY(-50%);
-    }
     nav a, .profiles a { gap: .3em; }
     .profiles { margin-top: .45rem; column-gap: .85rem; }
     nav a, .profiles a, footer a { min-height: 2.75rem; }
@@ -358,7 +337,6 @@ footer a:last-child:hover { color: var(--blue); }
 }
 @media (max-width: 24rem) {
     header { grid-template-columns: 4rem minmax(0, 1fr) auto; column-gap: .55rem; }
-    .tree { width: calc(100% - 11.5rem); }
     h1 { font-size: clamp(1.35rem, 7vw, 1.65rem); }
     nav, nav a, .profiles a { font-size: .875rem; }
     nav a, .profiles a { gap: .2rem; }
@@ -375,7 +353,7 @@ footer a:last-child:hover { color: var(--blue); }
     :root, :root[data-theme] { color-scheme: light; --paper: white; --heading: black; --ink: black; --muted: #333; --blue: #222; --rule: #aaa; }
     body { width: 100%; font-size: 10pt; line-height: 1.4; }
     header { display: block; padding: 0 0 .5rem; }
-    nav, #theme-toggle, .tree, .permalink, .skip-link, footer a:last-child, .portrait { display: none; }
+    nav, #theme-toggle, .permalink, .skip-link, footer a:last-child, .portrait { display: none; }
     .papers-heading a, .papers button, .citation, .abstract { display: none; }
     .papers time { color: var(--muted); }
     h1 { font-size: 22pt; }
