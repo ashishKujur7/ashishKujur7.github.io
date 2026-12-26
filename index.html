@@ -2,79 +2,112 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Ashish Kujur, mathematics PhD student at IISER Thiruvananthapuram. Research in operator theory, complex function theory, and Hilbert spaces of analytic functions.">
-    <title>Ashish Kujur</title>
+    <title>Ashish Kujur | Mathematics</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="about">
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="profile">
-        <h1>Ashish Kujur</h1>
-        <p class="affiliation">School of Mathematics, IISER Thiruvananthapuram</p>
-        <img class="profile-photo" src="photo.jpg" alt="Ashish Kujur" width="112" height="112">
+    <header>
+        <a class="monogram" href="#about" aria-label="Ashish Kujur, home">AK<span>.</span></a>
+        <nav aria-label="Main">
+            <a href="#about">About</a>
+            <a href="#papers">Papers</a>
+            <a href="#talks">Talks</a>
+            <a class="email" href="mailto:ashishkujur23@iisertvm.ac.in">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="4.5" width="20" height="15" rx="2"/>
+                    <path d="m3 6 9 7 9-7"/>
+                </svg>
+                Email
+            </a>
+        </nav>
     </header>
     <main id="main-content">
-        <div class="introduction">
-            <p>I am a fourth-year PhD student in mathematics at
-                <a href="https://www.iisertvm.ac.in/">IISER Thiruvananthapuram</a>.
-                My advisor is <a href="https://aliah.ac.in/department/people-details.php?key=mathematics&amp;id=358">Md. Ramiz Reza</a>
-                (Aliah University, Kolkata), and my institutional advisor is
-                <a href="https://www.iisertvm.ac.in/faculty/sheetal">Sheetal Dharmatti</a>.</p>
-            <p>My research lies at the intersection of operator theory and complex function theory.
-                I study Hilbert spaces of analytic functions, especially Dirichlet-type and
-                de Branges–Rovnyak spaces, as well as weighted shifts on directed trees.</p>
-            <p>I was awarded the 2025 Raman–Charpak Fellowship for a research visit
-                to the Université de Lille, hosted by
-                <a href="https://pro.univ-lille.fr/emmanuel-fricain">Emmanuel Fricain</a>.</p>
+        <div class="profile">
+            <div class="portrait">
+                <img src="photo.jpg" alt="Ashish Kujur" width="1705" height="1706">
+            </div>
+            <div class="introduction">
+                <h1>Ashish Kujur</h1>
+                <p>I’m a fourth-year PhD student in the School of Mathematics at
+                    <a href="https://www.iisertvm.ac.in/">IISER&nbsp;Thiruvananthapuram</a>.
+                    My advisor is <a href="https://aliah.ac.in/department/people-details.php?key=mathematics&amp;id=358">Md.&nbsp;Ramiz Reza</a>
+                    (Aliah University, Kolkata), and my institutional advisor is
+                    <a href="https://www.iisertvm.ac.in/faculty/sheetal">Sheetal Dharmatti</a>.</p>
+                <p>My research lies at the intersection of operator theory and complex function theory.
+                    I study Hilbert spaces of analytic functions, especially Dirichlet-type and
+                    de&nbsp;Branges–Rovnyak spaces, as well as weighted shifts on directed trees.</p>
+                <p>I was awarded the 2025 Raman–Charpak Fellowship for a research visit
+                    to the Université de Lille, hosted by
+                    <a href="https://pro.univ-lille.fr/emmanuel-fricain">Emmanuel&nbsp;Fricain</a>.</p>
+                <ul class="profiles" aria-label="Academic profiles">
+                    <li><a href="https://scholar.google.com/citations?user=O4vz4sQAAAAJ&amp;hl=en">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v7"/>
+                        </svg>Google Scholar</a></li>
+                    <li><a href="https://mathscinet.ams.org/mathscinet/author?authorId=1669836">MathSciNet</a></li>
+                    <li><a href="https://zbmath.org/authors/?ml=3&amp;ml-1-f=any&amp;ml-1-v=&amp;ml-1-op=and&amp;ml-2-f=ln&amp;ml-2-v=kujur&amp;ml-2-op=and&amp;ml-3-f=fn&amp;ml-3-v=">zbMATH</a></li>
+                </ul>
+            </div>
         </div>
         <section id="papers" aria-labelledby="papers-heading">
             <h2 id="papers-heading">Papers</h2>
             <!-- Newest first. Add new papers at the beginning of this list. -->
-            <ol class="papers" reversed>
+            <ol class="papers" role="list" reversed>
                 <li>
-                    <p class="paper-title">A multivariate local Douglas formula and Superharmonically weighted Dirichlet spaces on the Euclidean unit ball</p>
-                    <p class="paper-details">With M. R. Reza. Preprint, 2026. <a href="https://arxiv.org/abs/2612.11703">arXiv</a></p>
+                    <time datetime="2026">2026</time>
+                    <div>
+                        <h3>A multivariate local Douglas formula and Superharmonically weighted Dirichlet spaces on the Euclidean unit ball</h3>
+                        <p>With M. R. Reza <span>·</span> Preprint</p>
+                    </div>
+                    <a class="source" href="https://arxiv.org/abs/2612.11703" aria-label="arXiv 2612.11703">arXiv</a>
                 </li>
                 <li>
-                    <p class="paper-title">Wold-type decompositions for norm-increasing <i>m</i>-concave weighted shifts on directed trees</p>
-                    <p class="paper-details">Preprint, 2026. <a href="https://arxiv.org/abs/2609.14662">arXiv</a></p>
+                    <time datetime="2026">2026</time>
+                    <div>
+                        <h3>Wold-type decompositions for norm-increasing <i>m</i>-concave weighted shifts on directed trees</h3>
+                        <p>Preprint</p>
+                    </div>
+                    <a class="source" href="https://arxiv.org/abs/2609.14662" aria-label="arXiv 2609.14662">arXiv</a>
                 </li>
                 <li>
-                    <p class="paper-title">Higher order weighted Dirichlet type spaces with poly-superharmonic weights and Dirichlet type operators of finite order</p>
-                    <p class="paper-details">With M. R. Reza. Preprint, 2025. <a href="https://arxiv.org/abs/2509.19714">arXiv</a></p>
+                    <time datetime="2025">2025</time>
+                    <div>
+                        <h3>Higher order weighted Dirichlet type spaces with poly-superharmonic weights and Dirichlet type operators of finite order</h3>
+                        <p>With M. R. Reza <span>·</span> Preprint</p>
+                    </div>
+                    <a class="source" href="https://arxiv.org/abs/2509.19714" aria-label="arXiv 2509.19714">arXiv</a>
                 </li>
                 <li>
-                    <p class="paper-title">Toeplitz operators on the Dirichlet space and the Brown–Halmos operator identity</p>
-                    <p class="paper-details">With M. R. Reza. <em>Banach Journal of Mathematical Analysis</em>, 2025.
-                        <a href="https://rdcu.be/eoMVa">Article</a></p>
+                    <time datetime="2025">2025</time>
+                    <div>
+                        <h3>Toeplitz operators on the Dirichlet space and the Brown–Halmos operator identity</h3>
+                        <p>With M. R. Reza <span>·</span> <em>Banach Journal of Mathematical Analysis</em></p>
+                    </div>
+                    <a class="source" href="https://rdcu.be/eoMVa">Article</a>
                 </li>
             </ol>
         </section>
         <section id="talks" aria-labelledby="talks-heading">
             <h2 id="talks-heading">Talks</h2>
-            <!-- List presentations here, rather than conference attendance. -->
-            <ul class="talks">
+            <ul role="list">
                 <li>
-                    <p class="talk-date"><time datetime="2026-06">June 2026</time></p>
+                    <time datetime="2026-06">June 2026</time>
                     <div>
-                        <p class="talk-title">Higher Order Weighted Dirichlet Spaces with Polysuperharmonic Weights and Dirichlet-Type Operators of Finite Order</p>
-                        <p class="talk-details">Contributed talk,
-                            <a href="https://sites.google.com/view/acotca-2026/home?authuser=0">ACOTCA 2026</a>.<br>
-                            University of Bologna, Italy.</p>
+                        <h3>Higher Order Weighted Dirichlet Spaces with Polysuperharmonic Weights and Dirichlet-Type Operators of Finite Order</h3>
+                        <p>Contributed talk <span>·</span> <a href="https://sites.google.com/view/acotca-2026/home?authuser=0">ACOTCA 2026</a>
+                            <span>·</span> University of Bologna, Italy</p>
                     </div>
                 </li>
             </ul>
         </section>
     </main>
     <footer>
-        <ul class="contact-links" aria-label="Contact and academic profiles">
-            <li><a href="mailto:ashishkujur23@iisertvm.ac.in">Email</a></li>
-            <li><a href="https://scholar.google.com/citations?user=O4vz4sQAAAAJ&amp;hl=en">Google Scholar</a></li>
-            <li><a href="https://mathscinet.ams.org/mathscinet/author?authorId=1669836">MathSciNet</a></li>
-            <li><a href="https://zbmath.org/authors/?ml=3&amp;ml-1-f=any&amp;ml-1-v=&amp;ml-1-op=and&amp;ml-2-f=ln&amp;ml-2-v=kujur&amp;ml-2-op=and&amp;ml-3-f=fn&amp;ml-3-v=">zbMATH</a></li>
-        </ul>
+        <a href="mailto:ashishkujur23@iisertvm.ac.in">ashishkujur23@iisertvm.ac.in</a>
+        <a href="#about">Back to top</a>
     </footer>
 </body>
 </html>
