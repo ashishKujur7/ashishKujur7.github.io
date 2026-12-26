@@ -148,6 +148,9 @@
   doi          = {10.48550/arXiv.2612.11703},
   url          = {https://arxiv.org/abs/2612.11703}
 }</code></pre>
+                            <div class="citation-tools">
+                                <a href="citations/KujurReza2026Douglas.bib" download>Download .bib</a>
+                            </div>
                         </div>
                     </div>
                 </li>
@@ -174,6 +177,9 @@
   doi          = {10.48550/arXiv.2609.14662},
   url          = {https://arxiv.org/abs/2609.14662}
 }</code></pre>
+                            <div class="citation-tools">
+                                <a href="citations/Kujur2026Wold.bib" download>Download .bib</a>
+                            </div>
                         </div>
                     </div>
                 </li>
@@ -200,6 +206,9 @@
   doi          = {10.48550/arXiv.2509.19714},
   url          = {https://arxiv.org/abs/2509.19714}
 }</code></pre>
+                            <div class="citation-tools">
+                                <a href="citations/KujurReza2025Weights.bib" download>Download .bib</a>
+                            </div>
                         </div>
                     </div>
                 </li>
@@ -227,6 +236,9 @@
   doi     = {10.1007/s43037-025-00434-5},
   url     = {https://doi.org/10.1007/s43037-025-00434-5}
 }</code></pre>
+                            <div class="citation-tools">
+                                <a href="citations/KujurReza2025Toeplitz.bib" download>Download .bib</a>
+                            </div>
                         </div>
                     </div>
                 </li>
@@ -302,15 +314,7 @@
             const citation = paper.querySelector(".citation");
             const code = citation.querySelector("code");
             const entry = code.textContent.trim() + "\n";
-            const tools = document.createElement("div");
-            tools.className = "citation-tools";
-            const download = document.createElement("a");
-            download.href = "data:application/x-bibtex;charset=utf-8," + encodeURIComponent(entry);
-            download.download = entry.slice(entry.indexOf("{") + 1, entry.indexOf(",")) + ".bib";
-            download.textContent = "Download .bib";
-            tools.append(download);
-            citation.append(tools);
-
+            const tools = citation.querySelector(".citation-tools");
             if (navigator.clipboard?.writeText) {
                 const copy = document.createElement("button");
                 copy.type = "button";
